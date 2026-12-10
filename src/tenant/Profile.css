@@ -1,0 +1,25 @@
+
+.tenant-profile-page { display: flex; flex-direction: column; gap: 22px; }
+.tenant-profile-heading h2 { margin: 0 0 7px; color: #29253b; }
+.tenant-profile-heading p { margin: 0; color: #888; font-size: 13px; }
+.tenant-profile-layout { display: grid; grid-template-columns: 300px minmax(0,1fr); gap: 22px; align-items: start; }
+.tenant-profile-card,.tenant-profile-form-card { background: white; border: 1px solid #e8e5ef; border-radius: 13px; overflow: hidden; }
+.tenant-profile-cover { height: 105px; background: linear-gradient(120deg,#402b85,#a48bf1); }
+.tenant-profile-avatar { width: 76px; height: 76px; border: 5px solid white; background: #eee9ff; color: #7050dc; border-radius: 50%; display: grid; place-items: center; font-size: 28px; font-weight: 700; margin: -38px auto 10px; position: relative; }
+.tenant-profile-card > h3 { text-align: center; margin: 0 0 5px; color: #29253b; }
+.tenant-profile-card > span { display: block; text-align: center; color: #888; font-size: 12px; }
+.tenant-profile-contact { border-top: 1px solid #eeeef3; margin-top: 20px; padding: 12px 18px; }
+.tenant-profile-contact p { display: flex; align-items: center; gap: 9px; color: #777; font-size: 12px; overflow-wrap: anywhere; }
+.tenant-profile-contact svg { color: #7050dc; flex-shrink: 0; }
+.tenant-profile-form-card { padding: 24px; }
+.tenant-profile-form-card h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 22px; color: #29253b; }
+.tenant-profile-form-card h3 svg { color: #7050dc; }
+.tenant-profile-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.tenant-profile-fields label { display: flex; flex-direction: column; gap: 8px; font-size: 12px; font-weight: 600; color: #555; }
+.tenant-profile-fields input { height: 43px; border: 1px solid #e3e0eb; border-radius: 7px; padding: 0 12px; outline: none; color: #555; min-width: 0; }
+.tenant-profile-fields input:focus { border-color: #7050dc; }
+.tenant-profile-fields input[readonly] { background: #f7f6fa; }
+.tenant-profile-save { display: flex; align-items: center; gap: 8px; margin-top: 22px; padding: 12px 18px; border: 0; border-radius: 8px; background: #7050dc; color: white; font-weight: 600; cursor: pointer; }
+.tenant-profile-success { color: #21834b; font-size: 13px; }
+@media(max-width:800px) { .tenant-profile-layout { grid-template-columns: 1fr; } }
+@media(max-width:550px) { .tenant-profile-fields { grid-template-columns: 1fr; } }

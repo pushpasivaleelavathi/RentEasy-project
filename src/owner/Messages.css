@@ -1,0 +1,113 @@
+
+.tenant-messages-page {
+  width: 100%;
+}
+
+.tenant-conversation {
+  background: white;
+  border: 1px solid #e8e8ef;
+  border-radius: 12px;
+  margin: 20px 0;
+  padding: 20px;
+}
+
+.conversation-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.conversation-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #343252;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.conversation-header h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.conversation-header p {
+  margin: 5px 0 0;
+  color: #888;
+  font-size: 12px;
+}
+
+.conversation-body {
+  padding: 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.message-bubble {
+  max-width: 75%;
+  padding: 12px 15px;
+  border-radius: 12px;
+}
+
+.message-bubble p {
+  margin: 0;
+}
+
+.message-bubble small {
+  display: block;
+  margin-top: 7px;
+  font-size: 10px;
+  opacity: .7;
+}
+
+.message-bubble.sent {
+  align-self: flex-end;
+  background: #343252;
+  color: white;
+}
+
+.message-bubble.received {
+  align-self: flex-start;
+  background: #f0f0f5;
+  color: #222;
+}
+
+.conversation-input {
+  display: flex;
+  gap: 10px;
+}
+
+.conversation-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.conversation-input button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: #343252;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.messages-empty {
+  text-align: center;
+  padding: 45px 20px;
+  background: white;
+  border-radius: 12px;
+  color: #777;
+}

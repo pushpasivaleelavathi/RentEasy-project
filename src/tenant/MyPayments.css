@@ -1,0 +1,162 @@
+
+.tenant-payments-page { display: flex; flex-direction: column; gap: 22px; }
+.tenant-payments-heading h2 { margin: 0 0 7px; color: #29253b; }
+.tenant-payments-heading p { margin: 0; color: #888; font-size: 13px; }
+.tenant-payment-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.tenant-payment-summary > div { background: white; border: 1px solid #e8e5ef; border-radius: 12px; padding: 22px; }
+.tenant-payment-summary svg { color: #7050dc; }
+.tenant-payment-summary p { color: #888; font-size: 13px; margin: 10px 0 5px; }
+.tenant-payment-summary h3 { color: #29253b; margin: 0; font-size: 23px; }
+.tenant-payment-table-wrap { background: white; border: 1px solid #e8e5ef; border-radius: 12px; padding: 20px; overflow-x: auto; }
+.tenant-payment-table-wrap h3 { margin: 0 0 18px; color: #333; }
+.tenant-payment-table { border-collapse: collapse; width: 100%; min-width: 550px; text-align: left; }
+.tenant-payment-table th { background: #f7f5fc; color: #777; font-size: 12px; padding: 13px; }
+.tenant-payment-table td { border-bottom: 1px solid #eeeef3; padding: 14px 13px; font-size: 13px; color: #555; }
+.tenant-payment-status { padding: 6px 10px; border-radius: 20px; font-size: 11px; background: #fff5df; color: #b27b16; }
+.tenant-payment-status.paid { background: #e4f8ec; color: #21834b; }
+.tenant-payment-status.pending { background: #fff5df; color: #b27b16; }
+.tenant-no-payments { text-align: center; color: #999; padding: 20px; }
+@media(max-width:600px) { .tenant-payment-summary { grid-template-columns: 1fr; } }
+ 
+
+
+/* Submit Payment Form */
+
+.tenant-payment-form {
+  width: 100%;
+  max-width: 720px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #e8e5ef;
+  border-radius: 14px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  box-shadow: 0 4px 15px rgba(28, 27, 56, 0.04);
+}
+
+.payment-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eeeef3;
+}
+
+.payment-form-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #f0ebff;
+  color: #7050dc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.payment-form-heading h3 {
+  margin: 0 0 6px;
+  color: #29253b;
+  font-size: 18px;
+}
+
+.payment-form-heading p {
+  margin: 0;
+  color: #92909e;
+  font-size: 12px;
+}
+
+.payment-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.payment-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.payment-form-group label {
+  color: #444052;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.payment-form-group input,
+.payment-form-group select {
+  width: 100%;
+  height: 45px;
+  box-sizing: border-box;
+  padding: 0 13px;
+  border: 1px solid #dedbe8;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #39354a;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.payment-form-group input::placeholder {
+  color: #aaa7b4;
+}
+
+.payment-form-group input:focus,
+.payment-form-group select:focus {
+  border-color: #7050dc;
+  box-shadow: 0 0 0 3px rgba(112, 80, 220, 0.10);
+}
+
+.payment-submit-btn {
+  width: fit-content;
+  min-width: 165px;
+  height: 44px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+  border-radius: 8px;
+  background: #7050dc;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.payment-submit-btn:hover {
+  background: #5939c5;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(112, 80, 220, 0.2);
+}
+
+.payment-form-message {
+  margin: -8px 0 0;
+  padding: 11px 13px;
+  border-radius: 7px;
+  background: #f5f2ff;
+  color: #7050dc;
+  font-size: 13px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+  .tenant-payment-form {
+    padding: 18px;
+  }
+
+  .payment-form-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-submit-btn {
+    width: 100%;
+  }
+}

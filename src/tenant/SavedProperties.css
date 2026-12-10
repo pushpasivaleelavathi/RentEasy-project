@@ -1,0 +1,20 @@
+
+.saved-page { display: flex; flex-direction: column; gap: 23px; }
+.saved-heading { display: flex; justify-content: space-between; align-items: center; }
+.saved-heading h2 { margin: 0 0 7px; color: #29253b; }
+.saved-heading p { margin: 0; color: #888; font-size: 13px; }
+.saved-heading span { display: flex; align-items: center; gap: 7px; color: #e34f70; background: #fff0f3; padding: 9px 13px; border-radius: 8px; font-size: 12px; }
+.saved-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.saved-card { background: white; border: 1px solid #e8e5ef; border-radius: 12px; overflow: hidden; }
+.saved-card img,.saved-no-image { width: 100%; height: 170px; object-fit: cover; }
+.saved-no-image { display: grid; place-items: center; background: #f1eff8; font-size: 42px; }
+.saved-card-info { padding: 17px; }
+.saved-card-info h3 { margin: 0 0 9px; color: #29253b; }
+.saved-card-info p { display: flex; align-items: center; gap: 5px; color: #888; font-size: 12px; }
+.saved-card-info strong { display: block; color: #7050dc; margin: 12px 0; }
+.saved-card-info button { display: flex; align-items: center; gap: 7px; background: #fff0f0; color: #dc5050; border: 0; padding: 9px 12px; border-radius: 7px; cursor: pointer; }
+.saved-empty { text-align: center; background: white; border: 1px dashed #ddd7eb; padding: 45px 15px; border-radius: 12px; color: #aaa; }
+.saved-empty h3 { color: #444; }
+.saved-empty p { font-size: 13px; }
+@media(max-width:950px) { .saved-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .saved-grid { grid-template-columns: 1fr; } }

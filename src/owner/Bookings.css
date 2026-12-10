@@ -1,0 +1,95 @@
+
+.bookings-heading {
+  margin-bottom: 25px;
+}
+
+.bookings-heading h1 {
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.bookings-heading p {
+  color: #88889e;
+  font-size: 13px;
+}
+ 
+.bookings-table-wrap {
+  background: white;
+  border-radius: 13px;
+  border: 2px solid #1f1f4b;
+  overflow-x: auto;
+}
+
+.bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+.bookings-table th,
+.bookings-table td {
+  padding: 17px;
+  text-align: left;
+  border-bottom: 1px solid #eeeef4;
+  font-size: 13px;
+  border: 2px solid #1f1f4b;
+}
+
+.bookings-table th {
+  background: #f8f7fc;
+  color: #77768c;
+  font-size: 12px;
+}
+
+.bookings-table td svg {
+  vertical-align: middle;
+}
+
+.booking-status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.booking-status.pending {
+  background: #fff1d9;
+  color: #b57918;
+}
+
+.booking-status.approved {
+  background: #e3f7ed;
+  color: #198754;
+}
+
+.booking-status.rejected {
+  background: #ffe7e7;
+  color: #c43d3d;
+}
+
+.booking-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.booking-actions button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 9px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  background: #e3f7ed;
+  color: #198754;
+}
+
+.booking-actions button:last-child {
+  background: #ffe7e7;
+  color: #c43d3d;
+}
+
+.booking-completed {
+  color: #888;
+  font-size: 12px;
+}

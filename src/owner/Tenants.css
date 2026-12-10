@@ -1,0 +1,130 @@
+
+.tenants-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.tenants-heading h1 {
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.tenants-heading p {
+  font-size: 13px;
+  color: #88889e;
+}
+
+.tenant-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #e7e6ef;
+  border-radius: 8px;
+  padding: 10px 13px;
+}
+
+.tenant-search input {
+  border: none;
+  outline: none;
+  font-size: 12px;
+  width: 170px;
+}
+
+.tenants-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tenant-card {
+  background: white;
+  border: 2px solid #1f1f4b;
+  border-radius: 13px;
+  padding: 23px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(20,20,50,.04);
+}
+
+.tenant-avatar {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 13px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #51498d;
+  background: #eeecfa;
+}
+
+.tenant-card h3 {
+  font-size: 16px;
+  margin-bottom: 9px;
+}
+
+.tenant-status {
+  display: inline-block;
+  font-size: 10px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+  background: #e3f7ed;
+  color: #198754;
+}
+
+.tenant-status.inactive {
+  background: #ffe7e7;
+  color: #c43d3d;
+}
+
+.tenant-card > p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  color: #85859a;
+  font-size: 12px;
+  margin-bottom: 11px;
+}
+
+.tenant-property {
+  background: #f8f7fc;
+  padding: 13px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+.tenant-property small,
+.tenant-property strong {
+  display: block;
+}
+
+.tenant-property small {
+  color: #88889e;
+  font-size: 10px;
+  margin-bottom: 6px;
+}
+
+.tenant-property strong {
+  font-size: 12px;
+}
+
+@media(max-width: 950px) {
+  .tenants-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  .tenants-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tenants-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,141 @@
+
+.owner-notifications-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.notifications-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.notifications-heading h2 {
+  margin: 0 0 7px;
+  color: #29253b;
+  font-size: 23px;
+}
+
+.notifications-heading p {
+  margin: 0;
+  color: #888;
+  font-size: 13px;
+}
+
+.notifications-heading button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 13px;
+  border: 0;
+  border-radius: 7px;
+  background: #f5ecd9;
+  color: #9b7026;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.notifications-heading button:hover {
+  background: #efb84c;
+  color: #1c1b38;
+}
+
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.owner-notification {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #e8e5ef;
+  padding: 17px;
+  border-radius: 11px;
+  transition: 0.2s;
+}
+
+.owner-notification:hover {
+  border-color: #efb84c;
+  box-shadow: 0 3px 12px rgba(28, 27, 56, 0.06);
+}
+
+.owner-notification.unread {
+  border-left: 4px solid #efb84c;
+  background: #fffdf8;
+}
+
+.notification-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff3d9;
+  color: #b78322;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.notification-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-info h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #29253b;
+}
+
+.notification-info p {
+  margin: 0 0 7px;
+  font-size: 13px;
+  color: #777;
+  overflow-wrap: anywhere;
+}
+
+.notification-info small {
+  color: #aaa;
+  font-size: 11px;
+}
+
+.notification-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #efb84c;
+  flex-shrink: 0;
+}
+
+.notifications-empty {
+  text-align: center;
+  background: white;
+  border: 1px dashed #ddd7eb;
+  padding: 45px 15px;
+  border-radius: 12px;
+  color: #aaa;
+}
+
+.notifications-empty h3 {
+  color: #444;
+}
+
+.notifications-empty p {
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .notifications-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .owner-notification {
+    padding: 13px;
+  }
+}
