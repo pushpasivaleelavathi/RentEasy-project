@@ -1,5 +1,5 @@
 
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -13,11 +13,7 @@ function ProtectedRoute({ children, role }) {
 
   if (authLoading) return <div>Loading...</div>;
 
-  if (!currentUser?.role) {
-    return <Navigate to="/" replace />;
-  }
-
-  if (currentUser.role !== role) {
+  if (!currentUser?.role || currentUser.role !== role) {
     return <Navigate to="/" replace />;
   }
 
@@ -30,7 +26,7 @@ function App() {
   if (authLoading) return <div>Loading...</div>;
 
   return (
-    <BrowserRouter basename="/RentEasy-project">
+    <HashRouter>
       <Routes>
         <Route
           path="/"
@@ -65,7 +61,7 @@ function App() {
           }
         />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
