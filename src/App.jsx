@@ -26,7 +26,7 @@ function App() {
   const { currentUser } = useAuth();
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/RentEasy-project">
       <Routes>
 
         <Route
