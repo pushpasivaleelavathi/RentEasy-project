@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import {
   LayoutDashboard,
@@ -29,12 +30,11 @@ import "./TenantDashboard.css";
 
 function TenantDashboard() {
   const { currentUser, logout } = useAuth();
-  const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState("Dashboard");
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedProperty, setSelectedProperty] = useState(null);
-
+  const navigate = useNavigate();
   const menuItems = [
     { name: "Dashboard", icon: LayoutDashboard },
     { name: "Browse Properties", icon: Search },
@@ -76,9 +76,9 @@ function TenantDashboard() {
     }
   };
 
-  const handleLogout = () => {
-    logout();
-    navigate("/");
+  const handleLogout = async () => {
+    await logout();
+    navigate("/", { replace: true });
   };
 
   return (

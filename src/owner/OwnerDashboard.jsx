@@ -1,4 +1,4 @@
-
+import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import {
   LayoutDashboard, Building2, PlusCircle, CalendarCheck,
@@ -23,7 +23,7 @@ import "./OwnerDashboard.css";
 function OwnerDashboard() {
   const [activeTab, setActiveTab] = useState("Dashboard");
   const { currentUser, logout } = useAuth();
-
+  const navigate = useNavigate();
   const menuItems = [
     { name: "Dashboard", icon: LayoutDashboard },
     { name: "My Properties", icon: Building2 },
@@ -53,9 +53,9 @@ function OwnerDashboard() {
     }
   };
 
-  const handleLogout = () => {
-    logout();
-    window.location.href = "/";
+  const handleLogout = async () => {
+    await logout();
+    navigate("/", { replace: true });
   };
 
   return (

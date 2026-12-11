@@ -9,37 +9,36 @@ import TenantDashboard from "./tenant/TenantDashboard";
 import { useAuth } from "./context/AuthContext";
 
 function ProtectedRoute({ children, role }) {
-  const { currentUser } = useAuth();
+  const { currentUser, authLoading } = useAuth();
 
-  if (!currentUser) {
-    return <Navigate to="/" />;
+  if (authLoading) return <div>Loading...</div>;
+
+  if (!currentUser?.role) {
+    return <Navigate to="/" replace />;
   }
 
-  if (role && currentUser.role !== role) {
-    return <Navigate to="/" />;
+  if (currentUser.role !== role) {
+    return <Navigate to="/" replace />;
   }
 
   return children;
 }
 
 function App() {
-  const { currentUser } = useAuth();
+  const { currentUser, authLoading } = useAuth();
+
+  if (authLoading) return <div>Loading...</div>;
 
   return (
     <BrowserRouter basename="/RentEasy-project">
       <Routes>
-
         <Route
           path="/"
           element={
-            currentUser ? (
-              <Navigate
-                to={
-                  currentUser.role === "owner"
-                    ? "/owner-dashboard"
-                    : "/tenant-dashboard"
-                }
-              />
+            currentUser?.role === "owner" ? (
+              <Navigate to="/owner-dashboard" replace />
+            ) : currentUser?.role === "tenant" ? (
+              <Navigate to="/tenant-dashboard" replace />
             ) : (
               <Login />
             )
@@ -65,7 +64,6 @@ function App() {
             </ProtectedRoute>
           }
         />
-
       </Routes>
     </BrowserRouter>
   );

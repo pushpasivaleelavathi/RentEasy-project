@@ -22,13 +22,18 @@ function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
 
-  const handleRegister = (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
     setError("");
     setSuccess("");
 
-    if (!name.trim() || !email.trim() || !phone.trim() ||
-        !password || !confirmPassword) {
+    if (
+      !name.trim() ||
+      !email.trim() ||
+      !phone.trim() ||
+      !password ||
+      !confirmPassword
+    ) {
       setError("Please fill all fields!");
       return;
     }
@@ -43,7 +48,7 @@ function Register() {
       return;
     }
 
-    const result = register({
+    const result = await register({
       name: name.trim(),
       email: email.trim().toLowerCase(),
       phone: phone.trim(),
@@ -64,7 +69,6 @@ function Register() {
   return (
     <div className="auth-container">
 
-      {/* SAME LEFT HERO SECTION */}
       <section className="auth-hero">
 
         <img
@@ -116,7 +120,6 @@ function Register() {
         </div>
       </section>
 
-      {/* RIGHT REGISTRATION CARD */}
       <section className="auth-form-section">
 
         <div className="auth-card register-card">

@@ -1,3 +1,4 @@
+import { migrateLocalStorageToFirebase } from "../utils/storage";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -15,7 +16,7 @@ function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
 
@@ -24,10 +25,21 @@ function Login() {
       return;
     }
 
-    const result = login(email.trim().toLowerCase(), password);
+    const result = await login(
+      email.trim().toLowerCase(),
+      password
+    );
 
     if (!result.success) {
       setError(result.message);
+      return;
+    }
+    
+    try {
+      await migrateLocalStorageToFirebase(result.user.id);
+    } catch (error) {
+      console.error("Data migration failed:", error);
+      setError("Data migration failed: " + error.message);
       return;
     }
 
@@ -41,7 +53,6 @@ function Login() {
   return (
     <div className="auth-container">
 
-      {/* LEFT HERO SECTION */}
       <section className="auth-hero">
 
         <img
@@ -95,7 +106,6 @@ function Login() {
         <div className="hero-bottom-shape"></div>
       </section>
 
-      {/* RIGHT LOGIN SECTION */}
       <section className="auth-form-section">
 
         <div className="auth-card">

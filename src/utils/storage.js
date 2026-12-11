@@ -1,32 +1,25 @@
 
-// ==========================================
-// RENT EASY - CENTRAL STORAGE MANAGEMENT
-// ==========================================
+import { db } from "../firebase";
+import { doc, getDoc, setDoc } from "firebase/firestore";
 
-// STORAGE KEYS
-const USERS_KEY = "users";
-const CURRENT_USER_KEY = "currentUser";
-const PROPERTIES_KEY = "properties";
-const BOOKINGS_KEY = "bookings";
+// OLD LOCAL STORAGE KEYS
+const STORAGE_KEYS = [
+  "users",
+  "currentUser",
+  "properties",
+  "bookings",
+  "ownerProperties",
+  "ownerBookings",
+  "ownerPayments",
+  "sharedMessages",
+  "ownerNotifications",
+  "tenantNotifications",
+  "ownerReviews",
+  "tenantReviews",
+  "ownerTenants"
+];
 
-const OWNER_PROPERTIES_KEY = "ownerProperties";
-const OWNER_BOOKINGS_KEY = "ownerBookings";
-const OWNER_PAYMENTS_KEY = "ownerPayments";
-
-const SHARED_MESSAGES_KEY = "sharedMessages";
-
-const OWNER_NOTIFICATIONS_KEY = "ownerNotifications";
-const TENANT_NOTIFICATIONS_KEY = "tenantNotifications";
-
-const OWNER_REVIEWS_KEY = "ownerReviews";
-const TENANT_REVIEWS_KEY = "tenantReviews";
-const OWNER_TENANTS_KEY = "ownerTenants";
-
-
-// ==========================================
 // COMMON STORAGE FUNCTIONS
-// ==========================================
-
 export const getData = (key, fallback = []) => {
   try {
     const data = localStorage.getItem(key);
@@ -47,119 +40,146 @@ export const saveData = (key, data) => {
   }
 };
 
+// Remove password fields before migration
+const removePasswords = (value) => {
+  if (Array.isArray(value)) {
+    return value.map(removePasswords);
+  }
 
-// ==========================================
+  if (value && typeof value === "object") {
+    const cleaned = {};
+
+    Object.entries(value).forEach(([key, item]) => {
+      if (/password|confirmPassword/i.test(key)) return;
+      cleaned[key] = removePasswords(item);
+    });
+
+    return cleaned;
+  }
+
+  return value;
+};
+
+// AUTOMATIC LOCAL STORAGE MIGRATION
+export const migrateLocalStorageToFirebase = async (uid) => {
+  if (!uid) {
+    throw new Error("User is not logged in.");
+  }
+
+  const statusRef = doc(db, "users", uid, "migrationStatus", "localStorage");
+  const statusSnap = await getDoc(statusRef);
+
+  if (statusSnap.exists() && statusSnap.data().completed === true) {
+    return { success: true, alreadyMigrated: true };
+  }
+
+  for (const key of STORAGE_KEYS) {
+    const rawData = localStorage.getItem(key);
+
+    if (rawData === null) continue;
+
+    let parsedData;
+
+    try {
+      parsedData = JSON.parse(rawData);
+    } catch (error) {
+      console.error(`Invalid LocalStorage data: ${key}`, error);
+      continue;
+    }
+
+    const safeData = removePasswords(parsedData);
+    const records = Array.isArray(safeData) ? safeData : [safeData];
+
+    // Upload in chunks to avoid large Firestore documents
+    const chunkSize = 100;
+
+    if (records.length === 0) {
+      const chunkRef = doc(
+        db,
+        "users",
+        uid,
+        "legacyData",
+        `${key}_0`
+      );
+
+      await setDoc(chunkRef, {
+        key,
+        chunkIndex: 0,
+        data: []
+      });
+    }
+
+    for (let i = 0; i < records.length; i += chunkSize) {
+      const chunk = records.slice(i, i + chunkSize);
+      const chunkIndex = Math.floor(i / chunkSize);
+
+      const chunkRef = doc(
+        db,
+        "users",
+        uid,
+        "legacyData",
+        `${key}_${chunkIndex}`
+      );
+
+      await setDoc(chunkRef, {
+        key,
+        chunkIndex,
+        data: chunk
+      });
+    }
+  }
+
+  await setDoc(statusRef, {
+    completed: true,
+    completedAt: new Date().toISOString()
+  });
+
+  return { success: true, alreadyMigrated: false };
+};
+
 // USERS
-// ==========================================
+export const getUsers = () => getData("users");
+export const saveUsers = (users) => saveData("users", users);
 
-export const getUsers = () => getData(USERS_KEY);
+export const getCurrentUser = () => getData("currentUser", null);
+export const saveCurrentUser = (user) => saveData("currentUser", user);
 
-export const saveUsers = (users) =>
-  saveData(USERS_KEY, users);
-
-export const getCurrentUser = () =>
-  getData(CURRENT_USER_KEY, null);
-
-export const saveCurrentUser = (user) =>
-  saveData(CURRENT_USER_KEY, user);
-
-
-// ==========================================
 // PROPERTIES
-// ==========================================
+export const getProperties = () => getData("properties");
+export const saveProperties = (data) => saveData("properties", data);
 
-export const getProperties = () =>
-  getData(PROPERTIES_KEY);
+export const getOwnerProperties = () => getData("ownerProperties");
+export const saveOwnerProperties = (data) => saveData("ownerProperties", data);
 
-export const saveProperties = (properties) =>
-  saveData(PROPERTIES_KEY, properties);
-
-export const getOwnerProperties = () =>
-  getData(OWNER_PROPERTIES_KEY);
-
-export const saveOwnerProperties = (properties) =>
-  saveData(OWNER_PROPERTIES_KEY, properties);
-
-
-// ==========================================
 // BOOKINGS
-// ==========================================
+export const getBookings = () => getData("bookings");
+export const saveBookings = (data) => saveData("bookings", data);
 
-export const getBookings = () =>
-  getData(BOOKINGS_KEY);
+export const getOwnerBookings = () => getData("ownerBookings");
+export const saveOwnerBookings = (data) => saveData("ownerBookings", data);
 
-export const saveBookings = (bookings) =>
-  saveData(BOOKINGS_KEY, bookings);
-
-export const getOwnerBookings = () =>
-  getData(OWNER_BOOKINGS_KEY);
-
-export const saveOwnerBookings = (bookings) =>
-  saveData(OWNER_BOOKINGS_KEY, bookings);
-
-
-// ==========================================
 // TENANTS
-// ==========================================
+export const getOwnerTenants = () => getData("ownerTenants");
+export const saveOwnerTenants = (data) => saveData("ownerTenants", data);
 
-export const getOwnerTenants = () =>
-  getData(OWNER_TENANTS_KEY);
-
-export const saveOwnerTenants = (tenants) =>
-  saveData(OWNER_TENANTS_KEY, tenants);
-
-
-// ==========================================
 // MESSAGES
-// ==========================================
+export const getMessages = () => getData("sharedMessages");
+export const saveMessages = (data) => saveData("sharedMessages", data);
 
-export const getMessages = () =>
-  getData(SHARED_MESSAGES_KEY);
-
-export const saveMessages = (messages) =>
-  saveData(SHARED_MESSAGES_KEY, messages);
-
-
-// ==========================================
 // NOTIFICATIONS
-// ==========================================
+export const getOwnerNotifications = () => getData("ownerNotifications");
+export const saveOwnerNotifications = (data) => saveData("ownerNotifications", data);
 
-export const getOwnerNotifications = () =>
-  getData(OWNER_NOTIFICATIONS_KEY);
+export const getTenantNotifications = () => getData("tenantNotifications");
+export const saveTenantNotifications = (data) => saveData("tenantNotifications", data);
 
-export const saveOwnerNotifications = (notifications) =>
-  saveData(OWNER_NOTIFICATIONS_KEY, notifications);
-
-export const getTenantNotifications = () =>
-  getData(TENANT_NOTIFICATIONS_KEY);
-
-export const saveTenantNotifications = (notifications) =>
-  saveData(TENANT_NOTIFICATIONS_KEY, notifications);
-
-
-// ==========================================
 // PAYMENTS
-// ==========================================
+export const getPayments = () => getData("ownerPayments");
+export const savePayments = (data) => saveData("ownerPayments", data);
 
-export const getPayments = () =>
-  getData(OWNER_PAYMENTS_KEY);
-
-export const savePayments = (payments) =>
-  saveData(OWNER_PAYMENTS_KEY, payments);
-
-
-// ==========================================
 // REVIEWS
-// ==========================================
+export const getOwnerReviews = () => getData("ownerReviews");
+export const saveOwnerReviews = (data) => saveData("ownerReviews", data);
 
-export const getOwnerReviews = () =>
-  getData(OWNER_REVIEWS_KEY);
-
-export const saveOwnerReviews = (reviews) =>
-  saveData(OWNER_REVIEWS_KEY, reviews);
-
-export const getTenantReviews = () =>
-  getData(TENANT_REVIEWS_KEY);
-
-export const saveTenantReviews = (reviews) =>
-  saveData(TENANT_REVIEWS_KEY, reviews);
+export const getTenantReviews = () => getData("tenantReviews");
+export const saveTenantReviews = (data) => saveData("tenantReviews", data);

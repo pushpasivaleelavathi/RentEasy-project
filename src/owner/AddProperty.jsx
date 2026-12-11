@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { PlusCircle } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { db } from "../firebase";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import "./AddProperty.css";
 
 function AddProperty() {
@@ -20,12 +22,12 @@ function AddProperty() {
   };
 
   const [form, setForm] = useState(initialForm);
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // Property image upload
   const handleImageChange = (e) => {
     const file = e.target.files[0];
 
@@ -36,9 +38,10 @@ function AddProperty() {
       return;
     }
 
-    // Keep image size within LocalStorage limits
-    if (file.size > 1024 * 1024) {
-      alert("Please select an image smaller than 1 MB.");
+    // Firestore document size limit is 1 MiB.
+    // Keep image small because it is stored as a data URL.
+    if (file.size > 700 * 1024) {
+      alert("Please select an image smaller than 700 KB.");
       e.target.value = "";
       return;
     }
@@ -55,38 +58,62 @@ function AddProperty() {
     reader.readAsDataURL(file);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!currentUser) {
+    if (!currentUser?.id) {
       alert("Please login again.");
       return;
     }
 
-    const oldProperties = JSON.parse(
-      localStorage.getItem("ownerProperties") || "[]"
-    );
+    try {
+      setLoading(true);
 
-    const newProperty = {
-      ...form,
-      id: Date.now(),
-      ownerId: currentUser.id,
-      ownerName: currentUser.name,
-      name: form.title,
-      rent: Number(form.rent),
-      bedrooms: Number(form.bedrooms || 0),
-      bathrooms: Number(form.bathrooms || 0),
-      area: Number(form.area || 0),
-      status: "Available"
-    };
+      const newProperty = {
+        ...form,
+        ownerId: currentUser.id,
+        ownerName: currentUser.name || "",
+        name: form.title,
+        rent: Number(form.rent),
+        bedrooms: Number(form.bedrooms || 0),
+        bathrooms: Number(form.bathrooms || 0),
+        area: Number(form.area || 0),
+        status: "Available",
+        createdAt: serverTimestamp()
+      };
 
-    localStorage.setItem(
-      "ownerProperties",
-      JSON.stringify([...oldProperties, newProperty])
-    );
+      const docRef = await addDoc(
+        collection(db, "users", currentUser.id, "ownerProperties"),
+        newProperty
+      );
 
-    alert("Property added successfully!");
-    setForm(initialForm);
+      // Keep a local copy temporarily for existing components
+      // that still read from LocalStorage.
+      const oldProperties = JSON.parse(
+        localStorage.getItem("ownerProperties") || "[]"
+      );
+
+      localStorage.setItem(
+        "ownerProperties",
+        JSON.stringify([
+          ...oldProperties,
+          {
+            ...newProperty,
+            id: docRef.id,
+            createdAt: new Date().toISOString()
+          }
+        ])
+      );
+
+      alert("Property added successfully!");
+
+      setForm(initialForm);
+    } catch (error) {
+      console.error("Add Property Error:", error);
+      alert("Unable to add property: " + error.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -188,7 +215,6 @@ function AddProperty() {
             />
           </div>
 
-          {/* Image Upload */}
           <div className="add-field full-field">
             <label>Property Image *</label>
             <input
@@ -226,9 +252,13 @@ function AddProperty() {
           </div>
         </div>
 
-        <button className="add-property-submit" type="submit">
+        <button
+          className="add-property-submit"
+          type="submit"
+          disabled={loading}
+        >
           <PlusCircle size={18} />
-          Add Property
+          {loading ? "Saving..." : "Add Property"}
         </button>
       </form>
     </div>
